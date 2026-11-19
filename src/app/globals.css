@@ -1,0 +1,134 @@
+@import 'tailwindcss';
+
+/*
+ * Tokens da marca J. Eldorado
+ * - ink: grafite do Preto São Gabriel  - carrara: cinza-claro do mármore
+ * - gold: dourado do logotipo           - ubatuba: verde do granito (status)
+ */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-lora), ui-serif, Georgia, serif;
+
+  --color-ink: #1f1e1b;
+  --color-ink-soft: #2c2b27;
+  --color-paper: #ffffff;
+  --color-carrara: #efeeeb;
+  --color-line: #dedcd6;
+  --color-stone: #67655f;
+  --color-stone-light: #9a978f;
+  --color-gold: #f2c452;
+  --color-gold-hover: #e3b13a;
+  --color-gold-deep: #8a6a1f;
+  --color-ubatuba: #3e6b3a;
+  --color-danger: #b4372c;
+
+  --text-display: clamp(2.5rem, 4.2vw + 1rem, 4.5rem);
+  --text-display--line-height: 1.04;
+  --text-title: clamp(2rem, 2.2vw + 1.1rem, 3rem);
+  --text-title--line-height: 1.1;
+
+  --container-prose: 38rem;
+
+  --animate-hero-in: hero-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-slow-zoom: slow-zoom 9s ease-out both;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif font-medium text-ink;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-gold) 45%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-deep);
+    outline-offset: 3px;
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8;
+  }
+
+  /* Links de texto corrido */
+  .link {
+    @apply text-gold-deep underline decoration-gold/60 decoration-1 underline-offset-4 transition-colors hover:decoration-gold-deep;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
