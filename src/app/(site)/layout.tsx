@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { GoogleTagManager } from '@/components/analytics/google-tag-manager';
+import { WhatsAppClickTracker } from '@/components/analytics/whatsapp-click-tracker';
 import { SiteFooter } from '@/components/site/footer';
 import { SiteHeader } from '@/components/site/header';
 import { WhatsAppButton } from '@/components/site/whatsapp-button';
@@ -29,6 +31,8 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
 
   return (
     <>
+      <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
+      <WhatsAppClickTracker />
       <SiteHeader
         companyName={settings.companyName}
         phone={settings.phone}
